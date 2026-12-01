@@ -19,37 +19,37 @@ always_ff @(posedge clk) begin
 
 if(FlushE || reset) begin
 
- RD1E <=
+ RD1E <= 32'b0;
 
- RD2E <=
+ RD2E <= 32'b0;
 
- PCE <=
+ PCE <= 32'b0;
 
- PCPlus4E <=
+ PCPlus4E <= 32'b0;
 
- ImmExtE <=
+ ImmExtE <= 32'b0;
 
- Rs1E <=
+ Rs1E <= 5'b0;
 
- Rs2E <=
+ Rs2E <= 5'b0;
 
- RdE <=
+ RdE <= 5'b0;
 
- RegWriteE <=
+ RegWriteE <= 1'b0;
 
- MemWriteE <=
+ MemWriteE <= 1'b0;
 
- ALUSrcE <=
+ ALUSrcE <= 1'b0;
 
- BranchE <=
+ BranchE <= 1'b0;
 
- ResultSrcE <=
+ ResultSrcE <= 3'b0;
 
- funct3E <=
+ funct3E <= 3'b0;
 
- ALU_ControlE <=
+ ALU_ControlE <= 4'b0;
 
- OpE <=
+ OpE <= 7'b0;
 
 
 
