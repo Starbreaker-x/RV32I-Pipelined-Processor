@@ -8,11 +8,11 @@ output logic PCSrcE, PCTSrcE);
 always_comb begin
 
 //Encodings of PCSrcE for B-type instructions, jal , and Jalr
-if(BranchE == 1'b0)
-  PCSrcE = 1'b0;
-else begin
+
+  
 
 
+if(BranchE === 1'b1) begin
 if( OpE == 99 )    begin
 case(funct3E)
 
@@ -28,14 +28,16 @@ case(funct3E)
 
 3'b111:  PCSrcE = ALUResultlsbE ? 1'b0 : 1'b1;   //bgeu
 
-default: PCSrcE = 1'bx;
+default: PCSrcE = 1'b0;
 
 endcase
 
 end
 else
     PCSrcE = 1'b1;
-end
+end else
+  PCSrcE = 1'b0;
+
 
 if( OpE == 32'd103)
  PCTSrcE = 1'b0;
