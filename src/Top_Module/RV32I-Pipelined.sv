@@ -36,6 +36,8 @@ module RV32I(input logic reset, clk);
     logic        RegWriteM, MemWriteM;
     logic [2:0]  ResultSrcM;
     logic [31:0] ReadDataM;
+    logic [6:0] OpM;
+    logic [2:0] funct3M;
 
     // WB
     logic [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -90,7 +92,7 @@ CU ControlUnit( .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .funct7_5(InstrD[30])
 Extend ExtendUnit( .Instr(InstrD), .ImmSrc(ImmSrcD), .ImmExt(ImmExtD) );
 
 //Technically in WB as well, will copy a comment of this line so it can live in WB section too
-Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(InstrD[11:7]), .WD3(RdW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
+Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(InstrD[11:7]), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
 
 
 
@@ -105,12 +107,12 @@ DE_REG ID_EX(
 .ALU_ControlD(ALU_ControlD),
 .OpD(InstrD[6:0]),
 
-.RD1E(), .RD2E(), .PCE(), .PCPlus4E(), .ImmExtE(),
-.Rs1E(), .Rs2E(), .RdE(),
-.RegWriteE(), .MemWriteE(), .ALUSrcE(), .BranchE(),
-.ResultSrcE(), .funct3E(),
-.ALU_ControlE(),
-.OpE() );
+.RD1E(RD1E), .RD2E(RD2E), .PCE(PCE), .PCPlus4E(PCPlus4E), .ImmExtE(ImmExtE),
+.Rs1E(Rs1E), .Rs2E(Rs2E), .RdE(RdE),
+.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .ALUSrcE(ALUSrcE), .BranchE(BranchE),
+.ResultSrcE(ResultSrcE), .funct3E(funct3E),
+.ALU_ControlE(ALU_ControlE),
+.OpE(OpE) );
 
 
 
@@ -121,19 +123,19 @@ DE_REG ID_EX(
 
 /* Execute (EX) */
 
-ALU AritmeticLogicUnit( .A(), .B(), .ALU_Control(), .Result(), .Zero() );
+ALU AritmeticLogicUnit( .A(SrcAE), .B(SrcBE), .ALU_Control(ALU_ControlE), .Result(ALUResultE), .Zero(ZeroE) );
 
-BU BranchUnit( .OpE() , .funct3E() , .BranchE(), .ZeroE() , .ALUResultlsbE() , .PCSrcE(), .PCTSrcE() );
+BU BranchUnit( .OpE(OpE) , .funct3E(funct3E) , .BranchE(BranchE), .ZeroE(ZeroE) , .ALUResultlsbE(ALUResultE[0]) , .PCSrcE(PCSrcE), .PCTSrcE(PCTSrcE) );
 
-FWA_Mux FWA_Multiplexer( .RD1E() , .ResultW() , .ALUResultM(), .ForwardAE(), .SrcAE() );
+FWA_Mux FWA_Multiplexer( .RD1E(RD1E) , .ResultW(ResultW) , .ALUResultM(ALUResultM), .ForwardAE(ForwardAE), .SrcAE(SrcAE) );
 
-FWB_MUX FWB_Multiplexer( .RD2E() , .ResultW() , .ALUResultM(), .ForwardBE(), .WriteDataE() );
+FWB_MUX FWB_Multiplexer( .RD2E(RD2E) , .ResultW(ResultW) , .ALUResultM(ALUResultM), .ForwardBE(ForwardBE), .WriteDataE(WriteDataE) );
 
-PCTarget PCTarget_Adder( .PC() , .ImmExt() , .PCTarget() );
+PCTarget PCTarget_Adder( .PC(PCTMuxOutE) , .ImmExt(ImmExtE) , .PCTarget(PCTargetE) );
 
-PCT_Mux PCTarget_Multiplexer( .rs1() , .PC() , .PCTSrc() , .Result() );
+PCT_Mux PCTarget_Multiplexer( .rs1(Rs1E) , .PC(PCE) , .PCTSrc(PCTSrcE) , .Result(PCTMuxOutE) );
 
-SrcB_Mux SrcB_Multiplexer( .RD2() , .ImmExt() , .ALUSrc(), .SrcB() );
+SrcB_Mux SrcB_Multiplexer( .RD2(WriteDataE) , .ImmExt(ImmExtE) , .ALUSrc(ALUSrcE), .SrcB(SrcBE) );
 
 
 
@@ -141,15 +143,19 @@ SrcB_Mux SrcB_Multiplexer( .RD2() , .ImmExt() , .ALUSrc(), .SrcB() );
 /* EX/MEM Pipeline Register*/
 
 EM_REG EX_MEM(
-.ALUResultE(), .WriteDataE(), .PCPlus4E(), .ImmExtE() , .PCTargetE(),
-.RdE(),
-.RegWriteE(), .MemWriteE(), .reset(),
-.ResultSrcE(),
+.ALUResultE(ALUResultE), .WriteDataE(WriteDataE), .PCPlus4E(PCPlus4E), .ImmExtE(ImmExtE) , .PCTargetE(PCTargetE),
+.RdE(RdE),
+.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset),
+.ResultSrcE(ResultSrcE),
+.OpE(OpE),
+.funct3E(funct3E)
 
-.ALUResultM(), .WriteDataM(), .PCPlus4M(), .ImmExtM(), .PCTargetM(),
-.RdM(),
-.RegWriteM(), .MemWriteM(),
-.ResultSrcM()
+.ALUResultM(ALUResultM), .WriteDataM(WriteDataM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM),
+.RdM(RdM),
+.RegWriteM(RegWriteM), .MemWriteM(MemWriteM),
+.ResultSrcM(ResultSrcM),
+.OpM(OpM),
+.funct3M(funct3M)
 );
 
 
@@ -160,22 +166,22 @@ EM_REG EX_MEM(
 /* Memory Access (ME) */
 
 
-DM DataMemory( .A() , .WD() , .clk() , .WE() , .Op() , .funct3() , .RD() );
+DM DataMemory( .A(ALUResultM) , .WD(WriteDataM) , .clk(clk) , .WE(MemWriteM) , .Op(OpM) , .funct3(funct3M) , .RD(ReadDataM) );
 
 
 
 /* MEM/WB Pipeline Register*/
 
 MW_REG MEM_WB(
- .ALUResultM(), .WriteDataM(), .PCPlus4M(), .ImmExtM(), .PCTargetM(), .ReadDataM(),
- .RdM(),
- .RegWriteM(), .reset(),
- .ResultSrcM(),
+ .ALUResultM(ALUResultM), .WriteDataM(WriteDataM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM), .ReadDataM(ReadDataM),
+ .RdM(RdM),
+ .RegWriteM(RegWriteM), .reset(reset),
+ .ResultSrcM(ResultSrcM),
 
- .ALUResultW(), .WriteDataW(), .PCPlus4W(), .ImmExtW(), .PCTargetW(), .ReadDataW(),
- .RdW(),
- .RegWriteW(),
- .ResultSrcW() );
+ .ALUResultW(ALUResultW), .WriteDataW(WriteDataW), .PCPlus4W(PCPlus4W), .ImmExtW(ImmExtW), .PCTargetW(PCTargetW), .ReadDataW(ReadDataW),
+ .RdW(RdW),
+ .RegWriteW(RegWriteW),
+ .ResultSrcW(ResultSrcW) );
 
 
 
@@ -185,7 +191,7 @@ MW_REG MEM_WB(
 
 //Reg_File RegisterFile( .A1(), .A2(), .A3(), .WD3() , .WE3() , .clk() , .Op(), .funct3() , .RD1() , .RD2() ); here in spirit
 
-Result_Mux Result_Multiplexer( .ALUResult(), .RD() , .ImmExt() , .PCPlus4() , .PCTarget() , .ResultSrc() , .Result() );
+Result_Mux Result_Multiplexer( .ALUResult(ALUResultW), .RD(ReadDataW) , .ImmExt(ImmExtW) , .PCPlus4(PCPlus4W) , .PCTarget(PCTargetW) , .ResultSrc(ResultSrcW) , .Result(ResultW) );
 
 
 /* Forwarding Unit and Hazard Unit are combinational and live outsided the pipeline*/
@@ -193,19 +199,19 @@ Result_Mux Result_Multiplexer( .ALUResult(), .RD() , .ImmExt() , .PCPlus4() , .P
 /* Forwarding Unit */
 
 FU ForwardingUnit(
-.Rs1E(),.Rs2E(),.RdM(),.RdW(),
-.RegWriteM(), .RegWriteW(),
+.Rs1E(Rs1E),.Rs2E(Rs2E),.RdM(RdM),.RdW(RdW),
+.RegWriteM(RegWriteM), .RegWriteW(RegWriteW),
 
-.ForwardAE(), .ForwardBE()
+.ForwardAE(ForwardAE), .ForwardBE(ForwardBE)
 );
 
 /* Hazard Unit */
 
 HU HazardUnit(
- .Rs1D(), .Rs2D(), .RdE(),
- .ResultSrcE(),
- .PCSrcE(),
- .StallF(), .StallD(), .FlushD(), .FlushE()
+ .Rs1D(Rs1D), .Rs2D(Rs2D), .RdE(RdE),
+ .ResultSrcE(ResultSrcE),
+ .PCSrcE(PCSrcE),
+ .StallF(StallF), .StallD(StallD), .FlushD(FlushD), .FlushE(FlushE)
 );
 
 
