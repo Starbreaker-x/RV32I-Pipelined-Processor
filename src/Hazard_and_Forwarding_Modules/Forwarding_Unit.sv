@@ -5,7 +5,7 @@ output logic ForwardAE, ForwardBE
 );
 
 
-always_comb() begin
+always_comb begin
 
  //ForwardAE logic   
 if( ((Rs1E == RdM) && RegWriteM)  && (Rs1E != 5'b0) )

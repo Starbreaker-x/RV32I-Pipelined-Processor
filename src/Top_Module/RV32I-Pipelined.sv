@@ -148,7 +148,7 @@ EM_REG EX_MEM(
 .RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset),
 .ResultSrcE(ResultSrcE),
 .OpE(OpE),
-.funct3E(funct3E)
+.funct3E(funct3E),
 
 .ALUResultM(ALUResultM), .WriteDataM(WriteDataM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM),
 .RdM(RdM),
