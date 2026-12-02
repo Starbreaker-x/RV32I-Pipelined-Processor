@@ -4,7 +4,7 @@ module RV32I_tb();
 logic clk = 0;
 logic reset = 1;
 
-dut RV32I(.clk(clk) , .reset(reset));
+RV32I dut(.clk(clk) , .reset(reset));
 
 
 task I_Display();
@@ -58,7 +58,7 @@ endtask
 
 
 // 100 MHz clock
-alwyas #5 clk = ~clk;
+always #5 clk = ~clk;
 
 initial begin
 
