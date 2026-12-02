@@ -1,5 +1,5 @@
 module BU( input logic [6:0] OpE,
-input logic funct3E[2:0]
+input logic funct3E[2:0],
 input logic BranchE, ZeroE, ALUResultlsbE,
 output logic PCSrcE, PCTSrcE);
 

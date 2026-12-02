@@ -4,7 +4,7 @@ input logic [4:0] Rs1D, Rs2D, RdD,
 input logic RegWriteD, MemWriteD, ALUSrcD, BranchD, reset, FlushE 
 input logic [2:0] ResultSrcD, funct3D,
 input logic [3:0] ALU_ControlD,
-input logic [6:0] OpD
+input logic [6:0] OpD,
 output logic [31:0] RD1E, RD2E , PCE, PCPlus4E, ImmExtE,
 output logic [4:0] Rs1E, Rs2E, RdE,
 output logic RegWriteE, MemWriteE, ALUSrcE, BranchE,
