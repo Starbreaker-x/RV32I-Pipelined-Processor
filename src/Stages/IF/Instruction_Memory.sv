@@ -6,8 +6,7 @@ logic [31:0] mem [0:255];
 
 //initializing our program
 initial begin 
-    //Will need a new initialization file to fully test the functionality of the 5-stage pipeline
-  //  $readmemh("RV32I_Instructions_V2.hex",mem);
+   $readmemh("Test1.hex",mem);
 end
 
 //Dividing the value provided by PC by 4 to get the correct value from instruction memory
