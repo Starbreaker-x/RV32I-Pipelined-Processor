@@ -14,7 +14,7 @@ PCD <= 32'b0;
 end
 else if(!StallD) begin
 InstrD <= InstrF;
-PCPlus4D <= PCPlus4F
+PCPlus4D <= PCPlus4F;
 PCD <= PCF;
 end
 
