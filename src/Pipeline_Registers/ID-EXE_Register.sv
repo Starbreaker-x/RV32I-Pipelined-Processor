@@ -1,7 +1,7 @@
 module DE_REG(
 input logic [31:0] RD1D, RD2D, PCD, PCPlus4D, ImmExtD,
 input logic [4:0] Rs1D, Rs2D, RdD,
-input logic RegWriteD, MemWriteD, ALUSrcD, BranchD, reset, FlushE, 
+input logic RegWriteD, MemWriteD, ALUSrcD, BranchD, reset, FlushE, clk,
 input logic [2:0] ResultSrcD, funct3D,
 input logic [3:0] ALU_ControlD,
 input logic [6:0] OpD,

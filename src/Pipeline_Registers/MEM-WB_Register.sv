@@ -1,7 +1,7 @@
 module MW_REG(
 input logic [31:0] ALUResultM, WriteDataM, PCPlus4M, ImmExtM, PCTargetM, ReadDataM,
 input logic [4:0] RdM,
-input logic RegWriteM, reset,
+input logic RegWriteM, reset, clk,
 input logic [2:0] ResultSrcM,
 
 output logic [31:0] ALUResultW, WriteDataW, PCPlus4W, ImmExtW, PCTargetW, ReadDataW,

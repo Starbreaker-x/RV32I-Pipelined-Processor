@@ -1,7 +1,7 @@
 module EM_REG(
 input logic [31:0] ALUResultE, WriteDataE, PCPlus4E, ImmExtE, PCTargetE,
 input logic [4:0] RdE,
-input logic RegWriteE, MemWriteE, reset,
+input logic RegWriteE, MemWriteE, reset, clk
 input logic [2:0] ResultSrcE,
 input logic [6:0] OpE,
 input logic [2:0] funct3E,
