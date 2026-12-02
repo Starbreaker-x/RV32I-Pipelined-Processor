@@ -8,7 +8,7 @@ output logic StallF, StallD, FlushD, FlushE
 
 logic lwStall;
 
-assign lwStall = (ResultSrcE == 3'b001) && ((Rs1D == RdE) || (Rs2D == RdE));
+assign lwStall = (ResultSrcE == 3'b001) && (RdE != 5'b0) && ((Rs1D == RdE) || (Rs2D == RdE));
 
 assign StallF = lwStall;
 assign StallD = lwStall;
