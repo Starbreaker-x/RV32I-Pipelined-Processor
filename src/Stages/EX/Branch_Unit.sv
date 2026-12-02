@@ -1,5 +1,5 @@
 module BU( input logic [6:0] OpE,
-input logic funct3E[2:0],
+input logic [2:0] funct3E,
 input logic BranchE, ZeroE, ALUResultlsbE,
 output logic PCSrcE, PCTSrcE);
 
@@ -28,7 +28,7 @@ case(funct3E)
 
 3'b111:  PCSrcE = ALUResultlsbE ? 1'b0 : 1'b1;   //bgeu
 
-default PCSrcE = 1'bx;
+default: PCSrcE = 1'bx;
 
 endcase
 
