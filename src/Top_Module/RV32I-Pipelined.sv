@@ -133,7 +133,7 @@ FWB_MUX FWB_Multiplexer( .RD2E(RD2E) , .ResultW(ResultW) , .ALUResultM(ALUResult
 
 PCTarget PCTarget_Adder( .PC(PCTMuxOutE) , .ImmExt(ImmExtE) , .PCTarget(PCTargetE) );
 
-PCT_Mux PCTarget_Multiplexer( .rs1(Rs1E) , .PC(PCE) , .PCTSrc(PCTSrcE) , .Result(PCTMuxOutE) );
+PCT_Mux PCTarget_Multiplexer( .rs1(SrcAE) , .PC(PCE) , .PCTSrc(PCTSrcE) , .Result(PCTMuxOutE) );
 
 SrcB_Mux SrcB_Multiplexer( .RD2(WriteDataE) , .ImmExt(ImmExtE) , .ALUSrc(ALUSrcE), .SrcB(SrcBE) );
 
@@ -145,7 +145,7 @@ SrcB_Mux SrcB_Multiplexer( .RD2(WriteDataE) , .ImmExt(ImmExtE) , .ALUSrc(ALUSrcE
 EM_REG EX_MEM(
 .ALUResultE(ALUResultE), .WriteDataE(WriteDataE), .PCPlus4E(PCPlus4E), .ImmExtE(ImmExtE) , .PCTargetE(PCTargetE),
 .RdE(RdE),
-.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset), .clk(clk)
+.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset), .clk(clk),
 .ResultSrcE(ResultSrcE),
 .OpE(OpE),
 .funct3E(funct3E),
