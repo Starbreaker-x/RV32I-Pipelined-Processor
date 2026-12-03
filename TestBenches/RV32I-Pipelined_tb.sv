@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 module RV32I_tb();
 
-logic clk = 0;
-logic reset = 1;
+logic clk;
+logic reset;
 
 RV32I dut(.clk(clk) , .reset(reset));
 
@@ -97,7 +97,7 @@ check_reg( .r_num(5'd2), .exp(32'd20), .name("addi x2, x0, 20"));
 check_reg( .r_num(5'd3), .exp(32'd30), .name("add x3, x1, x2"));
 check_reg( .r_num(5'd4), .exp(32'd30), .name("lw x4, 0(x0)"));
 check_reg( .r_num(5'd5), .exp(32'd20), .name("sub x5, x4, x1"));
-check_reg( .r_num(5'd6), .exp(32'd0), .name("addi x6, x0, 100"));
+check_reg( .r_num(5'd6), .exp(32'd100), .name("addi x6, x0, 100"));
 check_reg( .r_num(5'd7), .exp(32'd480), .name("slli x7, x3, 4"));
 
 

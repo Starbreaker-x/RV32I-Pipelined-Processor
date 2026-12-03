@@ -1,7 +1,6 @@
 module CU( input logic [6:0] Op , input logic [2:0] funct3 , input logic funct7_5 ,
- output logic ALUSrc , output logic [2:0] ResultSrc , output logic MemWrite , RegWrite , output logic [2:0] ImmSrc, output logic [3:0] ALU_Control );
+ output logic ALUSrc , output logic [2:0] ResultSrc , output logic MemWrite , RegWrite , output logic [2:0] ImmSrc, output logic [3:0] ALU_Control, output logic Branch );
 
-logic Branch;
 logic [1:0] ALUOp;
 
 Main_Decoder MD (.Op(Op) , .RegWrite(RegWrite) , .ALUSrc(ALUSrc) , .MemWrite(MemWrite) , .ResultSrc(ResultSrc) , .Branch(Branch) 

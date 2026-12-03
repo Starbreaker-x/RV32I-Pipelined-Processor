@@ -1,7 +1,7 @@
 module FU(
 input logic [4:0] Rs1E,Rs2E,RdM,RdW,
 input logic RegWriteM, RegWriteW,
-output logic ForwardAE, ForwardBE
+output logic [1:0] ForwardAE, ForwardBE
 );
 
 

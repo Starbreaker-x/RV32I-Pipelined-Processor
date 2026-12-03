@@ -87,12 +87,12 @@ FD_REG IF_ID(
 /* Instruction Decode (ID)*/
 
 
-CU ControlUnit( .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .funct7_5(InstrD[30]) , .ALUSrc(ALUSrcD) , .ResultSrc(ResultSrcD) , .MemWrite(MemWriteD), .RegWrite(RegWriteD), .ImmSrc(ImmSrcD), .ALU_Control(ALU_ControlD));
+CU ControlUnit( .Branch(BranchD) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .funct7_5(InstrD[30]) , .ALUSrc(ALUSrcD) , .ResultSrc(ResultSrcD) , .MemWrite(MemWriteD), .RegWrite(RegWriteD), .ImmSrc(ImmSrcD), .ALU_Control(ALU_ControlD));
 
 Extend ExtendUnit( .Instr(InstrD), .ImmSrc(ImmSrcD), .ImmExt(ImmExtD) );
 
 //Technically in WB as well, will copy a comment of this line so it can live in WB section too
-Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(InstrD[11:7]), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
+Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(RdW), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
 
 
 
@@ -102,7 +102,7 @@ Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(InstrD[11:7])
 DE_REG ID_EX( 
 .RD1D(RD1D) , .RD2D(RD2D) , .PCD(PCD) , .PCPlus4D(PCPlus4D), .ImmExtD(ImmExtD) ,
 .Rs1D(InstrD[19:15]), .Rs2D(InstrD[24:20]), .RdD(InstrD[11:7]),
-.RegWriteD(RegWriteD), .MemWriteD(MemWriteD), .ALUSrcD(ALUSrcD), .BranchD(BranchD), .reset(reset), .FlushE(FlushE),
+.RegWriteD(RegWriteD), .MemWriteD(MemWriteD), .ALUSrcD(ALUSrcD), .BranchD(BranchD), .reset(reset), .FlushE(FlushE), .clk(clk),
 .ResultSrcD(ResultSrcD), .funct3D(InstrD[14:12]),
 .ALU_ControlD(ALU_ControlD),
 .OpD(InstrD[6:0]),
@@ -145,7 +145,7 @@ SrcB_Mux SrcB_Multiplexer( .RD2(WriteDataE) , .ImmExt(ImmExtE) , .ALUSrc(ALUSrcE
 EM_REG EX_MEM(
 .ALUResultE(ALUResultE), .WriteDataE(WriteDataE), .PCPlus4E(PCPlus4E), .ImmExtE(ImmExtE) , .PCTargetE(PCTargetE),
 .RdE(RdE),
-.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset),
+.RegWriteE(RegWriteE), .MemWriteE(MemWriteE), .reset(reset), .clk(clk)
 .ResultSrcE(ResultSrcE),
 .OpE(OpE),
 .funct3E(funct3E),
@@ -175,7 +175,7 @@ DM DataMemory( .A(ALUResultM) , .WD(WriteDataM) , .clk(clk) , .WE(MemWriteM) , .
 MW_REG MEM_WB(
  .ALUResultM(ALUResultM), .WriteDataM(WriteDataM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM), .ReadDataM(ReadDataM),
  .RdM(RdM),
- .RegWriteM(RegWriteM), .reset(reset),
+ .RegWriteM(RegWriteM), .reset(reset), .clk(clk),
  .ResultSrcM(ResultSrcM),
 
  .ALUResultW(ALUResultW), .WriteDataW(WriteDataW), .PCPlus4W(PCPlus4W), .ImmExtW(ImmExtW), .PCTargetW(PCTargetW), .ReadDataW(ReadDataW),
