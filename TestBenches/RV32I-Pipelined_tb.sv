@@ -31,9 +31,7 @@ $display("               IF ID EX ME WB");
 $display(" STALL            () () () () ()");
 $display("                  IF ID EX ME WB");
 $display("                     IF ID EX ME WB");
-$display(" FLUSH                  IF FL");
-$display(" FLUSH                     FL");
-$display("                           IF ID EX ME WB");
+$display("                        IF ID EX ME WB");
 
 
 endtask
