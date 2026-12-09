@@ -208,7 +208,7 @@ FU ForwardingUnit(
 /* Hazard Unit */
 
 HU HazardUnit(
- .Rs1D(Rs1D), .Rs2D(Rs2D), .RdE(RdE),
+ .Rs1D(InstrD[19:15]), .Rs2D(InstrD[24:20]), .RdE(RdE),
  .ResultSrcE(ResultSrcE),
  .PCSrcE(PCSrcE),
  .StallF(StallF), .StallD(StallD), .FlushD(FlushD), .FlushE(FlushE)
