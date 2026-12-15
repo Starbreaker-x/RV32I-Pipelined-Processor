@@ -40,7 +40,7 @@ module RV32I(input logic reset, clk);
     logic [2:0] funct3M;
 
     // WB
-    logic [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
+    logic [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW, WriteDataW;
     logic [4:0]  RdW;
     logic        RegWriteW;
     logic [2:0]  ResultSrcW;
