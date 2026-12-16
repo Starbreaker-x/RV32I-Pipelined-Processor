@@ -15,7 +15,11 @@ module RV32I(input logic reset, clk);
     logic        RegWriteD, MemWriteD, ALUSrcD, BranchD;
     logic [2:0]  ResultSrcD, ImmSrcD;
     logic [3:0]  ALU_ControlD;
-
+    logic [4:0] Rs1D, Rs2D;
+    assign Rs1D = InstrD[19:15];
+    assign Rs2D = InstrD[24:20];
+    
+    
     
 
     // EX
@@ -92,7 +96,7 @@ CU ControlUnit( .Branch(BranchD) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .f
 Extend ExtendUnit( .Instr(InstrD), .ImmSrc(ImmSrcD), .ImmExt(ImmExtD) );
 
 //Technically in WB as well, will copy a comment of this line so it can live in WB section too
-Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(RdW), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
+Reg_File RegisterFile( .A1(Rs1D), .A2(Rs2D), .A3(RdW), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
 
 
 
@@ -101,7 +105,7 @@ Reg_File RegisterFile( .A1(InstrD[19:15]), .A2(InstrD[24:20]), .A3(RdW), .WD3(Re
 
 DE_REG ID_EX( 
 .RD1D(RD1D) , .RD2D(RD2D) , .PCD(PCD) , .PCPlus4D(PCPlus4D), .ImmExtD(ImmExtD) ,
-.Rs1D(InstrD[19:15]), .Rs2D(InstrD[24:20]), .RdD(InstrD[11:7]),
+.Rs1D(Rs1D), .Rs2D(Rs2D), .RdD(InstrD[11:7]),
 .RegWriteD(RegWriteD), .MemWriteD(MemWriteD), .ALUSrcD(ALUSrcD), .BranchD(BranchD), .reset(reset), .FlushE(FlushE), .clk(clk),
 .ResultSrcD(ResultSrcD), .funct3D(InstrD[14:12]),
 .ALU_ControlD(ALU_ControlD),
@@ -207,8 +211,9 @@ FU ForwardingUnit(
 
 /* Hazard Unit */
 
+
 HU HazardUnit(
- .Rs1D(InstrD[19:15]), .Rs2D(InstrD[24:20]), .RdE(RdE),
+ .Rs1D(Rs1D), .Rs2D(Rs2D), .RdE(RdE),
  .ResultSrcE(ResultSrcE),
  .PCSrcE(PCSrcE),
  .StallF(StallF), .StallD(StallD), .FlushD(FlushD), .FlushE(FlushE)
