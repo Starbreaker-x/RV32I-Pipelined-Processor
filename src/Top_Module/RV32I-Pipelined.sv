@@ -40,7 +40,7 @@ module RV32I(input logic reset, clk);
     logic [2:0] funct3M;
 
     // WB
-    logic [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW, WriteDataW;
+    logic [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
     logic [4:0]  RdW;
     logic        RegWriteW;
     logic [2:0]  ResultSrcW;
@@ -173,12 +173,12 @@ DM DataMemory( .A(ALUResultM) , .WD(WriteDataM) , .clk(clk) , .WE(MemWriteM) , .
 /* MEM/WB Pipeline Register*/
 
 MW_REG MEM_WB(
- .ALUResultM(ALUResultM), .WriteDataM(WriteDataM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM), .ReadDataM(ReadDataM),
+ .ALUResultM(ALUResultM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM), .ReadDataM(ReadDataM),
  .RdM(RdM),
  .RegWriteM(RegWriteM), .reset(reset), .clk(clk),
  .ResultSrcM(ResultSrcM),
 
- .ALUResultW(ALUResultW), .WriteDataW(WriteDataW), .PCPlus4W(PCPlus4W), .ImmExtW(ImmExtW), .PCTargetW(PCTargetW), .ReadDataW(ReadDataW),
+ .ALUResultW(ALUResultW), .PCPlus4W(PCPlus4W), .ImmExtW(ImmExtW), .PCTargetW(PCTargetW), .ReadDataW(ReadDataW),
  .RdW(RdW),
  .RegWriteW(RegWriteW),
  .ResultSrcW(ResultSrcW) );

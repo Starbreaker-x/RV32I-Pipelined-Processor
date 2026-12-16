@@ -1,10 +1,10 @@
 module MW_REG(
-input logic [31:0] ALUResultM, WriteDataM, PCPlus4M, ImmExtM, PCTargetM, ReadDataM,
+input logic [31:0] ALUResultM, PCPlus4M, ImmExtM, PCTargetM, ReadDataM,
 input logic [4:0] RdM,
 input logic RegWriteM, reset, clk,
 input logic [2:0] ResultSrcM,
 
-output logic [31:0] ALUResultW, WriteDataW, PCPlus4W, ImmExtW, PCTargetW, ReadDataW,
+output logic [31:0] ALUResultW, PCPlus4W, ImmExtW, PCTargetW, ReadDataW,
 output logic [4:0] RdW,
 output logic RegWriteW,
 output logic [2:0] ResultSrcW
@@ -19,7 +19,6 @@ if(reset) begin
 
 
 ALUResultW <= 32'b0;
-WriteDataW <= 32'b0;
 PCPlus4W <= 32'b0;
 ImmExtW <= 32'b0;
 PCTargetW <= 32'b0;
@@ -32,7 +31,6 @@ end
 else begin
 
 ALUResultW <= ALUResultM;
-WriteDataW <= WriteDataM;
 PCPlus4W <= PCPlus4M;
 ImmExtW <= ImmExtM;
 PCTargetW <= PCTargetM;
