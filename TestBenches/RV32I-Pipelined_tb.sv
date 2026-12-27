@@ -66,7 +66,7 @@ reset = 1;
 
 #20 reset = 0;
 
-
+/* Test 1 
 #160
 // #cycles = #instructions + Depth of Pipeline -1
 // (9 instructions - 1 flush + 1 stall + 2 branch penalty) + 5 - 1 = 11 instructions
@@ -97,22 +97,33 @@ check_reg( .r_num(5'd4), .exp(32'd30), .name("lw x4, 0(x0)"));
 check_reg( .r_num(5'd5), .exp(32'd20), .name("sub x5, x4, x1"));
 check_reg( .r_num(5'd6), .exp(32'd100), .name("addi x6, x0, 100"));
 check_reg( .r_num(5'd7), .exp(32'd480), .name("slli x7, x3, 4"));
+*/
 
+//R-type test
 
+// #cycles = #instructions + Depth of Pipeline -1
+// 12 instructions
+// 5 stages
+// 12 + 5 - 1 = 16 cycles
+// Texe = 10ns * 16 = 160ns
+// waiting 180ns for a 20ns buffer
+
+#180
+
+check_reg( .r_num(5'd1), .exp(32'd6), .name("addi x1, x0, 6"));
+check_reg( .r_num(5'd2), .exp(32'd7), .name("addi x2, x0, 7"));
+check_reg( .r_num(5'd3), .exp(32'd13), .name("add x3, x1, x2"));
+check_reg( .r_num(5'd4), .exp(32'd1), .name("sub x4, x2, x1"));
+check_reg( .r_num(5'd5), .exp(32'd448), .name("sll x5, x2 , x1"));
+check_reg( .r_num(5'd6), .exp(32'd1), .name("slt x6, x1, x2"));
+check_reg( .r_num(5'd7), .exp(32'd1), .name("sltu x7, x1, x2"));
+check_reg( .r_num(5'd8), .exp(32'd1), .name("xor x8, x1, x2"));
+check_reg( .r_num(5'd9), .exp(32'd3), .name("srl x9, x5, x2"));
+check_reg( .r_num(5'd10), .exp(32'd3), .name("sra x10, x5, x2"));
+check_reg( .r_num(5'd11), .exp(32'd7), .name("or x11, x1, x2"));
+check_reg( .r_num(5'd12), .exp(32'd6), .name("and x12, x1, x2"));
+$finish;
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 endmodule
