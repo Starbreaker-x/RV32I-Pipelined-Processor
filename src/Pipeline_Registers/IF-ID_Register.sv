@@ -1,6 +1,6 @@
 module FD_REG(input logic clk, reset, StallD, FlushD, 
 input logic [31:0] InstrF, PCPlus4F, PCF,
-output logic [32:0] InstrD , PCPlus4D, PCD);
+output logic [31:0] InstrD , PCPlus4D, PCD);
 
 
 

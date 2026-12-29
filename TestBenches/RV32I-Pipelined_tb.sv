@@ -99,6 +99,8 @@ check_reg( .r_num(5'd6), .exp(32'd100), .name("addi x6, x0, 100"));
 check_reg( .r_num(5'd7), .exp(32'd480), .name("slli x7, x3, 4"));
 */
 
+/*
+
 //R-type test
 
 // #cycles = #instructions + Depth of Pipeline -1
@@ -124,6 +126,41 @@ check_reg( .r_num(5'd11), .exp(32'd7), .name("or x11, x1, x2"));
 check_reg( .r_num(5'd12), .exp(32'd6), .name("and x12, x1, x2"));
 $finish;
 end
+*/
+
+// Load Instructions test
+
+// #cycles = #instructions + Depth of Pipeline -1
+// 8 instructions
+// 5 stages
+// 8 + 5 - 1 = 12 cycles
+// Texe = 10ns * 12 = 120ns
+// waiting 140 for a 20ns buffer
+
+#140
+
+
+check_reg( .r_num(5'd1), .exp(32'hFFFF_FFFF), .name("lui x1, 0xFFFF  and ori x1, x1, 0xFFF"));
+
+if(dut.DataMemory.mem[0] === 32'hFFFF_FFFF)
+$display("sw x1, 0(x0) passed");
+else begin
+$display("Address 0 containes: %d, expected: 30, sw x3, 0(x0) failed ",dut.DataMemory.mem[0] );
+$finish;
+end
+
+
+check_reg( .r_num(5'd2), .exp(32'hFFFF_FFFF), .name("lb x2, 0(x0)"));
+check_reg( .r_num(5'd3), .exp(32'hFFFF_FFFF), .name("lh x3, 0(x0)"));
+check_reg( .r_num(5'd4), .exp(32'hFFFF_FFFF), .name("lw x4, 0(x0)"));
+check_reg( .r_num(5'd5), .exp(32'h0000_00FF), .name("lbu x5, 0(x0)"));
+check_reg( .r_num(5'd6), .exp(32'h0000_FFFF), .name("lhu x6, 0(x0)"));
+$finish;
+
+
+
+end
+
 
 
 endmodule
