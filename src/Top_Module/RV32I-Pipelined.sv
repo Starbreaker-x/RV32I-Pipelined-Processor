@@ -96,7 +96,7 @@ CU ControlUnit( .Branch(BranchD) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .f
 Extend ExtendUnit( .Instr(InstrD), .ImmSrc(ImmSrcD), .ImmExt(ImmExtD) );
 
 //Technically in WB as well, will copy a comment of this line so it can live in WB section too
-Reg_File RegisterFile( .A1(Rs1D), .A2(Rs2D), .A3(RdW), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .Op(InstrD[6:0]), .funct3(InstrD[14:12]) , .RD1(RD1D) , .RD2(RD2D) );
+Reg_File RegisterFile( .A1(Rs1D), .A2(Rs2D), .A3(RdW), .WD3(ResultW) , .WE3(RegWriteW) , .clk(clk) , .RD1(RD1D) , .RD2(RD2D) );
 
 
 
@@ -180,7 +180,7 @@ MW_REG MEM_WB(
  .ALUResultM(ALUResultM), .PCPlus4M(PCPlus4M), .ImmExtM(ImmExtM), .PCTargetM(PCTargetM), .ReadDataM(ReadDataM),
  .RdM(RdM),
  .RegWriteM(RegWriteM), .reset(reset), .clk(clk),
- .ResultSrcM(ResultSrcM),
+ .ResultSrcM(ResultSrcM), 
 
  .ALUResultW(ALUResultW), .PCPlus4W(PCPlus4W), .ImmExtW(ImmExtW), .PCTargetW(PCTargetW), .ReadDataW(ReadDataW),
  .RdW(RdW),
