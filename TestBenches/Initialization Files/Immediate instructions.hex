@@ -1,0 +1,16 @@
+//Instructions that use immediate values to perform thier operations
+
+// I type : addi, slli, slti, sltiu, xori, srli, srai, ori, andi, 
+// U type : auipc, lui
+
+0x00500093
+0x00209113
+0xff60a193
+0xff60b213
+0x0070c293
+0x0020d313
+0x4020d393
+0x0070e413
+0x0050f493
+0x00008517
+0xfffff5b7
