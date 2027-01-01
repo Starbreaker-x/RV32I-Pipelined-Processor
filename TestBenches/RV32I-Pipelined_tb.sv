@@ -171,44 +171,67 @@ end
 // Texe = 10ns * 9 = 90ns
 // waiting 110 for a 20ns buffer
 
-#110
+// #110
 
-check_reg( .r_num(5'd1), .exp(32'hFFFF_FFFF), .name("lui x1, 0xFFFF  and ori x1, x1, 0xFFF"));
+// check_reg( .r_num(5'd1), .exp(32'hFFFF_FFFF), .name("lui x1, 0xFFFF  and ori x1, x1, 0xFFF"));
 
 
-if(dut.DataMemory.mem[0] === 32'hxxxx_xxFF)
-$display("sw x1, 0(x0) passed");
-else begin
-$display("Address 0 containes: %h, expected: 0xXXXX_XXFF , sw x1, 0(x0) failed ",dut.DataMemory.mem[0] );
+// if(dut.DataMemory.mem[0] === 32'hxxxx_xxFF)
+// $display("sw x1, 0(x0) passed");
+// else begin
+// $display("Address 0 containes: %h, expected: 0xXXXX_XXFF , sw x1, 0(x0) failed ",dut.DataMemory.mem[0] );
+// $finish;
+// end
+
+
+
+// if(dut.DataMemory.mem[1] === 32'hxxxx_FFFF)
+// $display("sw x1, 4(x0) passed");
+// else begin
+// $display("Address 4 containes: %h, expected: 0xXXXX_FFFF , sw x1, 4(x0) failed ",dut.DataMemory.mem[1] );
+// $finish;
+// end
+
+
+
+// if(dut.DataMemory.mem[2] === 32'hFFFF_FFFF)
+// $display("sw x1, 8(x0) passed");
+// else begin
+// $display("Address 8 containes: %h, expected: 0xFFFF_FFFF , sw x1, 8(x0) failed ",dut.DataMemory.mem[2] );
+// $finish;
+// end
+// $finish;
+
+
+// end
+
+
+
+ //Immediate Instructions test
+
+// #cycles = #instructions + Depth of Pipeline -1
+// 11 instructions
+// 5 stages
+// 11 + 5 - 1 = 15 cycles
+// Texe = 10ns * 15 = 150ns
+// waiting 170 for a 20ns buffer
+
+#170
+
+
+check_reg( .r_num(5'd1), .exp(32'd5), .name("addi x1, x0, 5"));
+check_reg( .r_num(5'd2), .exp(32'd20), .name("slli x2, x1, 2"));
+check_reg( .r_num(5'd3), .exp(32'd0), .name("slti x3, x1, -10"));
+check_reg( .r_num(5'd4), .exp(32'd1), .name("sltiu x4, x1, -10"));
+check_reg( .r_num(5'd5), .exp(32'd2), .name("xori x5, x1, 7"));
+check_reg( .r_num(5'd6), .exp(32'd1), .name("srli x6, x1, 2"));
+check_reg( .r_num(5'd7), .exp(32'd1), .name("srai x7, x1, 2"));
+check_reg( .r_num(5'd8), .exp(32'd7), .name("ori x8, x1, 7"));
+check_reg( .r_num(5'd9), .exp(32'd5), .name("andi x9, x1, 5"));
+check_reg( .r_num(5'd10), .exp(32'h0000_8024), .name("auipc x10, 8"));
+check_reg( .r_num(5'd11), .exp(32'hFFFF_F000), .name("lui x11, 0xFFFFF"));
 $finish;
 end
-
-
-
-if(dut.DataMemory.mem[1] === 32'hxxxx_FFFF)
-$display("sw x1, 4(x0) passed");
-else begin
-$display("Address 4 containes: %h, expected: 0xXXXX_FFFF , sw x1, 4(x0) failed ",dut.DataMemory.mem[1] );
-$finish;
-end
-
-
-
-if(dut.DataMemory.mem[2] === 32'hFFFF_FFFF)
-$display("sw x1, 8(x0) passed");
-else begin
-$display("Address 8 containes: %h, expected: 0xFFFF_FFFF , sw x1, 8(x0) failed ",dut.DataMemory.mem[2] );
-$finish;
-end
-$finish;
-
-
-end
-
-
-
-
-
 
 
 endmodule
