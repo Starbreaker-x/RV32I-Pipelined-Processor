@@ -137,29 +137,77 @@ end
 // Texe = 10ns * 12 = 120ns
 // waiting 140 for a 20ns buffer
 
-#140
+// #140
 
+
+// check_reg( .r_num(5'd1), .exp(32'hFFFF_FFFF), .name("lui x1, 0xFFFF  and ori x1, x1, 0xFFF"));
+
+// if(dut.DataMemory.mem[0] === 32'hFFFF_FFFF)
+// $display("sw x1, 0(x0) passed");
+// else begin
+// $display("Address 0 containes: %h, expected: 0xFFFF_FFFF, sw x1, 0(x0) failed ",dut.DataMemory.mem[0] );
+// $finish;
+// end
+
+
+// check_reg( .r_num(5'd2), .exp(32'hFFFF_FFFF), .name("lb x2, 0(x0)"));
+// check_reg( .r_num(5'd3), .exp(32'hFFFF_FFFF), .name("lh x3, 0(x0)"));
+// check_reg( .r_num(5'd4), .exp(32'hFFFF_FFFF), .name("lw x4, 0(x0)"));
+// check_reg( .r_num(5'd5), .exp(32'h0000_00FF), .name("lbu x5, 0(x0)"));
+// check_reg( .r_num(5'd6), .exp(32'h0000_FFFF), .name("lhu x6, 0(x0)"));
+// $finish;
+
+
+
+// end
+
+
+// Store Instructions test
+
+// #cycles = #instructions + Depth of Pipeline -1
+// 5 instructions
+// 5 stages
+// 5 + 5 - 1 = 9 cycles
+// Texe = 10ns * 9 = 90ns
+// waiting 110 for a 20ns buffer
+
+#110
 
 check_reg( .r_num(5'd1), .exp(32'hFFFF_FFFF), .name("lui x1, 0xFFFF  and ori x1, x1, 0xFFF"));
 
-if(dut.DataMemory.mem[0] === 32'hFFFF_FFFF)
+
+if(dut.DataMemory.mem[0] === 32'hxxxx_xxFF)
 $display("sw x1, 0(x0) passed");
 else begin
-$display("Address 0 containes: %d, expected: 30, sw x3, 0(x0) failed ",dut.DataMemory.mem[0] );
+$display("Address 0 containes: %h, expected: 0xXXXX_XXFF , sw x1, 0(x0) failed ",dut.DataMemory.mem[0] );
 $finish;
 end
 
 
-check_reg( .r_num(5'd2), .exp(32'hFFFF_FFFF), .name("lb x2, 0(x0)"));
-check_reg( .r_num(5'd3), .exp(32'hFFFF_FFFF), .name("lh x3, 0(x0)"));
-check_reg( .r_num(5'd4), .exp(32'hFFFF_FFFF), .name("lw x4, 0(x0)"));
-check_reg( .r_num(5'd5), .exp(32'h0000_00FF), .name("lbu x5, 0(x0)"));
-check_reg( .r_num(5'd6), .exp(32'h0000_FFFF), .name("lhu x6, 0(x0)"));
+
+if(dut.DataMemory.mem[1] === 32'hxxxx_FFFF)
+$display("sw x1, 4(x0) passed");
+else begin
+$display("Address 4 containes: %h, expected: 0xXXXX_FFFF , sw x1, 4(x0) failed ",dut.DataMemory.mem[1] );
+$finish;
+end
+
+
+
+if(dut.DataMemory.mem[2] === 32'hFFFF_FFFF)
+$display("sw x1, 8(x0) passed");
+else begin
+$display("Address 8 containes: %h, expected: 0xFFFF_FFFF , sw x1, 8(x0) failed ",dut.DataMemory.mem[2] );
+$finish;
+end
 $finish;
 
 
-
 end
+
+
+
+
 
 
 
